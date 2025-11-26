@@ -46,3 +46,5 @@ next-env.d.ts
 /BACKUP_BEFORE_RESTORE
 /recovered_files
 /RESTORED
+
+.idea

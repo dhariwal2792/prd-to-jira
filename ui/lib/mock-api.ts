@@ -1,5 +1,49 @@
 import { Epic, GenerateResponse, CreateJiraResponse, JiraSettings } from './types';
+import { mapServerResponse, getSessionId } from './api-mapper';
 
+/**
+ * Call the real API to generate epics from PRD
+ */
+export async function generateEpicsFromPRDReal(file: File): Promise<GenerateResponse> {
+  try {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api/convert';
+
+    const formData = new FormData();
+    formData.append('file', file);
+
+    const response = await fetch(apiUrl, {
+      method: 'POST',
+      body: formData,
+    });
+
+    if (!response.ok) {
+      throw new Error(`API request failed: ${response.statusText}`);
+    }
+
+    const serverResponse = await response.json();
+
+    // Map server response to our app format and store session ID
+    return mapServerResponse(serverResponse);
+  } catch (error) {
+    console.error('Error calling API:', error);
+    return {
+      success: false,
+      epics: [],
+      error: error instanceof Error ? error.message : 'Failed to generate epics'
+    };
+  }
+}
+
+/**
+ * Get the current session ID
+ */
+export function getCurrentSessionId(): string | null {
+  return getSessionId();
+}
+
+/**
+ * Mock function for testing (keep for backward compatibility)
+ */
 export async function generateEpicsFromPRD(file: File): Promise<GenerateResponse> {
   await new Promise(resolve => setTimeout(resolve, 2500));
 

@@ -9,7 +9,7 @@ import { BottomBar } from "@/components/workspace/BottomBar"
 import { Button } from "@/components/ui/button"
 import { ArrowLeft } from "lucide-react"
 import type { Epic, Story } from "@/lib/types"
-import { generateEpicsFromPRD, createInJira } from "@/lib/mock-api"
+import { generateEpicsFromPRDReal, createInJira, getCurrentSessionId } from "@/lib/mock-api"
 import { SettingsModal } from "@/components/settings/SettingsModal"
 import { AddEpicModal } from "@/components/workspace/AddEpicModal"
 import { AddStoryModal } from "@/components/workspace/AddStoryModal"
@@ -45,9 +45,11 @@ export default function WorkspacePage() {
     setUploadedFileName(selectedFile.name)
 
     try {
-      const response = await generateEpicsFromPRD(selectedFile)
+      const response = await generateEpicsFromPRDReal(selectedFile)
       if (response.success) {
         setEpics(response.epics)
+        const sessionId = getCurrentSessionId()
+        console.log('Session ID stored:', sessionId)
         toast({
           title: "Success",
           description: "Epics generated successfully",

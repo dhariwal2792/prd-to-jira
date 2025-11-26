@@ -32,6 +32,7 @@ import {
 
 interface EpicCardProps {
   epic: Epic;
+  epicIndex: number;
   onUpdate: (epic: Epic) => void;
   onDelete: (epicId: string) => void;
   onAddStory: (epicId: string) => void;
@@ -46,7 +47,7 @@ const PRIORITY_OPTIONS = [
   { value: 'low', label: 'Low' },
 ];
 
-export function EpicCard({ epic, onUpdate, onDelete, onAddStory, onUpdateStory, onDeleteStory, onReorderStories }: EpicCardProps) {
+export function EpicCard({ epic, epicIndex, onUpdate, onDelete, onAddStory, onUpdateStory, onDeleteStory, onReorderStories }: EpicCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
@@ -210,10 +211,12 @@ export function EpicCard({ epic, onUpdate, onDelete, onAddStory, onUpdateStory, 
                         strategy={verticalListSortingStrategy}
                       >
                         <div className="space-y-2">
-                          {epic.stories.map((story) => (
+                          {epic.stories.map((story, storyIndex) => (
                             <StoryCard
                               key={story.id}
                               story={story}
+                              epicIndex={epicIndex}
+                              storyIndex={storyIndex}
                               onUpdate={onUpdateStory}
                               onDelete={onDeleteStory}
                             />

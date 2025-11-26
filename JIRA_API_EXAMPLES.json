@@ -1,0 +1,343 @@
+{
+    "description": "Example JSON payloads for Jira API integration",
+    "1_request_to_api_route": {
+        "description": "Request sent from frontend to /api/jira/create",
+        "method": "POST",
+        "url": "/api/jira/create",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body": {
+            "epics": [
+                {
+                    "id": "epic-1732604400000",
+                    "title": "User Authentication System",
+                    "description": "Implement complete user authentication including login, registration, password recovery, and session management.",
+                    "priority": "high",
+                    "labels": [
+                        "auth",
+                        "security",
+                        "mvp"
+                    ],
+                    "order": 0,
+                    "stories": [
+                        {
+                            "id": "story-1732604400001",
+                            "epicId": "epic-1732604400000",
+                            "title": "Create login page UI",
+                            "description": "Design and implement a responsive login page with email and password fields.",
+                            "acceptanceCriteria": [
+                                "Email input with validation",
+                                "Password input with show/hide toggle",
+                                "Remember me checkbox",
+                                "Forgot password link",
+                                "Submit button with loading state"
+                            ],
+                            "storyPoints": 3,
+                            "priority": "high",
+                            "order": 0
+                        },
+                        {
+                            "id": "story-1732604400002",
+                            "epicId": "epic-1732604400000",
+                            "title": "Implement login API integration",
+                            "description": "Connect login form to authentication API and handle responses.",
+                            "acceptanceCriteria": [
+                                "Call auth API on form submit",
+                                "Handle success - store token and redirect",
+                                "Handle errors - display messages",
+                                "Implement rate limiting feedback"
+                            ],
+                            "storyPoints": 5,
+                            "priority": "high",
+                            "order": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "epic-1732604400003",
+                    "title": "Dashboard & Analytics",
+                    "description": "Build the main dashboard with key metrics and data visualization.",
+                    "priority": "medium",
+                    "labels": [
+                        "dashboard",
+                        "analytics"
+                    ],
+                    "order": 1,
+                    "stories": [
+                        {
+                            "id": "story-1732604400004",
+                            "epicId": "epic-1732604400003",
+                            "title": "Dashboard layout and navigation",
+                            "description": "Create responsive sidebar navigation and main content area.",
+                            "acceptanceCriteria": [
+                                "Responsive sidebar",
+                                "Header with profile menu",
+                                "Mobile hamburger menu"
+                            ],
+                            "storyPoints": 5,
+                            "priority": "high",
+                            "order": 0
+                        }
+                    ]
+                }
+            ],
+            "settings": {
+                "baseUrl": "https://yourcompany.atlassian.net",
+                "projectKey": "PROJ",
+                "apiToken": "ATATT3xFfGF0X1234567890abcdefghijklmnopqrstuvwxyz",
+                "userEmail": "your-email@example.com"
+            }
+        }
+    },
+    "2_jira_create_epic_request": {
+        "description": "Request sent from backend to Jira API to create an Epic",
+        "method": "POST",
+        "url": "https://yourcompany.atlassian.net/rest/api/3/issue",
+        "headers": {
+            "Authorization": "Basic eW91ci1lbWFpbEBleGFtcGxlLmNvbTpBVEFUVDN4RmZHRjBYMTIzNDU2Nzg5MA==",
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        },
+        "body": {
+            "fields": {
+                "project": {
+                    "key": "PROJ"
+                },
+                "summary": "User Authentication System",
+                "description": {
+                    "type": "doc",
+                    "version": 1,
+                    "content": [
+                        {
+                            "type": "paragraph",
+                            "content": [
+                                {
+                                    "type": "text",
+                                    "text": "Implement complete user authentication including login, registration, password recovery, and session management."
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "issuetype": {
+                    "name": "Epic"
+                },
+                "priority": {
+                    "name": "High"
+                },
+                "labels": [
+                    "auth",
+                    "security",
+                    "mvp"
+                ]
+            }
+        }
+    },
+    "3_jira_epic_response": {
+        "description": "Response from Jira after creating an Epic",
+        "status": 201,
+        "body": {
+            "id": "10001",
+            "key": "PROJ-123",
+            "self": "https://yourcompany.atlassian.net/rest/api/3/issue/10001"
+        }
+    },
+    "4_jira_create_story_request": {
+        "description": "Request sent from backend to Jira API to create a Story under an Epic",
+        "method": "POST",
+        "url": "https://yourcompany.atlassian.net/rest/api/3/issue",
+        "headers": {
+            "Authorization": "Basic eW91ci1lbWFpbEBleGFtcGxlLmNvbTpBVEFUVDN4RmZHRjBYMTIzNDU2Nzg5MA==",
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        },
+        "body": {
+            "fields": {
+                "project": {
+                    "key": "PROJ"
+                },
+                "summary": "Create login page UI",
+                "description": {
+                    "type": "doc",
+                    "version": 1,
+                    "content": [
+                        {
+                            "type": "paragraph",
+                            "content": [
+                                {
+                                    "type": "text",
+                                    "text": "Design and implement a responsive login page with email and password fields."
+                                }
+                            ]
+                        },
+                        {
+                            "type": "paragraph",
+                            "content": [
+                                {
+                                    "type": "text",
+                                    "text": "\n\nAcceptance Criteria:",
+                                    "marks": [
+                                        {
+                                            "type": "strong"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "bulletList",
+                            "content": [
+                                {
+                                    "type": "listItem",
+                                    "content": [
+                                        {
+                                            "type": "paragraph",
+                                            "content": [
+                                                {
+                                                    "type": "text",
+                                                    "text": "Email input with validation"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "listItem",
+                                    "content": [
+                                        {
+                                            "type": "paragraph",
+                                            "content": [
+                                                {
+                                                    "type": "text",
+                                                    "text": "Password input with show/hide toggle"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "listItem",
+                                    "content": [
+                                        {
+                                            "type": "paragraph",
+                                            "content": [
+                                                {
+                                                    "type": "text",
+                                                    "text": "Remember me checkbox"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "listItem",
+                                    "content": [
+                                        {
+                                            "type": "paragraph",
+                                            "content": [
+                                                {
+                                                    "type": "text",
+                                                    "text": "Forgot password link"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "listItem",
+                                    "content": [
+                                        {
+                                            "type": "paragraph",
+                                            "content": [
+                                                {
+                                                    "type": "text",
+                                                    "text": "Submit button with loading state"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "issuetype": {
+                    "name": "Story"
+                },
+                "priority": {
+                    "name": "High"
+                },
+                "parent": {
+                    "key": "PROJ-123"
+                },
+                "customfield_10016": 3
+            }
+        }
+    },
+    "5_jira_story_response": {
+        "description": "Response from Jira after creating a Story",
+        "status": 201,
+        "body": {
+            "id": "10002",
+            "key": "PROJ-124",
+            "self": "https://yourcompany.atlassian.net/rest/api/3/issue/10002"
+        }
+    },
+    "6_api_route_success_response": {
+        "description": "Response from /api/jira/create to frontend after successful creation",
+        "status": 200,
+        "body": {
+            "success": true,
+            "createdEpics": 2,
+            "createdStories": 3
+        }
+    },
+    "7_api_route_partial_failure_response": {
+        "description": "Response when some issues fail to create",
+        "status": 200,
+        "body": {
+            "success": true,
+            "createdEpics": 2,
+            "createdStories": 2,
+            "error": "Failed to create story \"Dashboard layout\": Field 'priority' is required"
+        }
+    },
+    "8_api_route_error_response": {
+        "description": "Response when request fails completely",
+        "status": 500,
+        "body": {
+            "success": false,
+            "createdEpics": 0,
+            "createdStories": 0,
+            "error": "Invalid API token or insufficient permissions"
+        }
+    },
+    "9_jira_error_response_example": {
+        "description": "Example error response from Jira API",
+        "status": 400,
+        "body": {
+            "errorMessages": [],
+            "errors": {
+                "project": "project is required",
+                "issuetype": "issue type is required"
+            }
+        }
+    },
+    "priority_mapping": {
+        "description": "How application priorities map to Jira priorities",
+        "mapping": {
+            "critical": "Highest",
+            "high": "High",
+            "medium": "Medium",
+            "low": "Low"
+        }
+    },
+    "notes": {
+        "authentication": "The Authorization header uses Basic Auth with base64-encoded 'email:apiToken'",
+        "adf_format": "Descriptions use Atlassian Document Format (ADF) - a JSON-based rich text format",
+        "story_points": "customfield_10016 is the default story points field ID for many Jira instances",
+        "parent_linking": "Stories are linked to epics using the 'parent' field (Jira Cloud standard)",
+        "sequential_processing": "Epics are created first, then stories are created with the epic's key as parent"
+    }
+}

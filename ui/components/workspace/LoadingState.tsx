@@ -2,12 +2,12 @@ import { Skeleton } from "@/components/ui/skeleton"
 
 export function LoadingState() {
   return (
-    <div className="container py-8 space-y-6">
+    <div className="w-full py-8 space-y-6 flex flex-col items-center">
       <div className="text-center mb-8">
         <h2 className="text-2xl font-semibold">Analyzing your document...</h2>
       </div>
 
-      <div className="space-y-4 max-w-4xl mx-auto">
+      <div className="space-y-4 w-full max-w-4xl px-4">
         {[1, 2, 3].map((i) => (
           <div
             key={i}

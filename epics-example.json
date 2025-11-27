@@ -1,0 +1,232 @@
+[
+    {
+        "id": "epic-1732604400000",
+        "title": "User Authentication System",
+        "description": "Implement complete user authentication including login, registration, password recovery, and session management.",
+        "priority": "high",
+        "labels": [
+            "auth",
+            "security",
+            "mvp"
+        ],
+        "order": 0,
+        "stories": [
+            {
+                "id": "story-1732604400001",
+                "epicId": "epic-1732604400000",
+                "title": "Create login page UI",
+                "description": "Design and implement a responsive login page with email and password fields.",
+                "acceptanceCriteria": [
+                    "Email input with validation",
+                    "Password input with show/hide toggle",
+                    "Remember me checkbox",
+                    "Forgot password link",
+                    "Submit button with loading state"
+                ],
+                "storyPoints": 3,
+                "priority": "high",
+                "order": 0
+            },
+            {
+                "id": "story-1732604400002",
+                "epicId": "epic-1732604400000",
+                "title": "Implement login API integration",
+                "description": "Connect login form to authentication API and handle responses.",
+                "acceptanceCriteria": [
+                    "Call auth API on form submit",
+                    "Handle success - store token and redirect",
+                    "Handle errors - display messages",
+                    "Implement rate limiting feedback"
+                ],
+                "storyPoints": 5,
+                "priority": "high",
+                "order": 1
+            },
+            {
+                "id": "story-1732604400003",
+                "epicId": "epic-1732604400000",
+                "title": "Implement user registration flow",
+                "description": "Create registration page with form validation and email verification.",
+                "acceptanceCriteria": [
+                    "Registration form with name, email, password fields",
+                    "Password strength indicator",
+                    "Email verification flow",
+                    "Terms and conditions acceptance",
+                    "Redirect to login after successful registration"
+                ],
+                "storyPoints": 8,
+                "priority": "high",
+                "order": 2
+            }
+        ]
+    },
+    {
+        "id": "epic-1732604400003",
+        "title": "Dashboard & Analytics",
+        "description": "Build the main dashboard with key metrics and data visualization.",
+        "priority": "medium",
+        "labels": [
+            "dashboard",
+            "analytics",
+            "visualization"
+        ],
+        "order": 1,
+        "stories": [
+            {
+                "id": "story-1732604400004",
+                "epicId": "epic-1732604400003",
+                "title": "Dashboard layout and navigation",
+                "description": "Create responsive sidebar navigation and main content area.",
+                "acceptanceCriteria": [
+                    "Responsive sidebar with collapsible menu",
+                    "Header with profile menu and notifications",
+                    "Mobile hamburger menu",
+                    "Breadcrumb navigation"
+                ],
+                "storyPoints": 5,
+                "priority": "high",
+                "order": 0
+            },
+            {
+                "id": "story-1732604400005",
+                "epicId": "epic-1732604400003",
+                "title": "Key metrics widgets",
+                "description": "Display important KPIs and metrics on the dashboard.",
+                "acceptanceCriteria": [
+                    "Total users count widget",
+                    "Revenue widget with trend",
+                    "Active sessions widget",
+                    "Real-time updates",
+                    "Responsive grid layout"
+                ],
+                "storyPoints": 8,
+                "priority": "medium",
+                "order": 1
+            },
+            {
+                "id": "story-1732604400006",
+                "epicId": "epic-1732604400003",
+                "title": "Data visualization charts",
+                "description": "Implement interactive charts for data analysis.",
+                "acceptanceCriteria": [
+                    "Line chart for trends over time",
+                    "Bar chart for comparisons",
+                    "Pie chart for distributions",
+                    "Interactive tooltips",
+                    "Export chart as image"
+                ],
+                "storyPoints": 13,
+                "priority": "medium",
+                "order": 2
+            }
+        ]
+    },
+    {
+        "id": "epic-1732604400007",
+        "title": "Settings & User Management",
+        "description": "User settings for account management, preferences, and admin controls.",
+        "priority": "low",
+        "labels": [
+            "settings",
+            "admin",
+            "user-management"
+        ],
+        "order": 2,
+        "stories": [
+            {
+                "id": "story-1732604400008",
+                "epicId": "epic-1732604400007",
+                "title": "Profile settings page",
+                "description": "Allow users to update their profile information.",
+                "acceptanceCriteria": [
+                    "Edit name, email, and bio",
+                    "Upload and crop profile picture",
+                    "Change password section",
+                    "Two-factor authentication toggle",
+                    "Save and cancel buttons"
+                ],
+                "storyPoints": 5,
+                "priority": "medium",
+                "order": 0
+            },
+            {
+                "id": "story-1732604400009",
+                "epicId": "epic-1732604400007",
+                "title": "Notification preferences",
+                "description": "Configure email and in-app notification settings.",
+                "acceptanceCriteria": [
+                    "Email notification toggles",
+                    "In-app notification toggles",
+                    "Notification frequency settings",
+                    "Preview notification examples",
+                    "Save preferences"
+                ],
+                "storyPoints": 3,
+                "priority": "low",
+                "order": 1
+            },
+            {
+                "id": "story-1732604400010",
+                "epicId": "epic-1732604400007",
+                "title": "Admin user management",
+                "description": "Admin panel to manage users, roles, and permissions.",
+                "acceptanceCriteria": [
+                    "User list with search and filters",
+                    "Edit user roles and permissions",
+                    "Deactivate/activate users",
+                    "Bulk actions",
+                    "Audit log of changes"
+                ],
+                "storyPoints": 13,
+                "priority": "low",
+                "order": 2
+            }
+        ]
+    },
+    {
+        "id": "epic-1732604400011",
+        "title": "API Integration & Webhooks",
+        "description": "Third-party API integrations and webhook management system.",
+        "priority": "critical",
+        "labels": [
+            "api",
+            "integration",
+            "webhooks"
+        ],
+        "order": 3,
+        "stories": [
+            {
+                "id": "story-1732604400012",
+                "epicId": "epic-1732604400011",
+                "title": "REST API endpoints",
+                "description": "Create RESTful API endpoints for external integrations.",
+                "acceptanceCriteria": [
+                    "CRUD endpoints for main resources",
+                    "API authentication with tokens",
+                    "Rate limiting implementation",
+                    "API documentation with Swagger",
+                    "Versioning support"
+                ],
+                "storyPoints": 13,
+                "priority": "critical",
+                "order": 0
+            },
+            {
+                "id": "story-1732604400013",
+                "epicId": "epic-1732604400011",
+                "title": "Webhook configuration UI",
+                "description": "Interface for users to configure and manage webhooks.",
+                "acceptanceCriteria": [
+                    "Add/edit/delete webhook endpoints",
+                    "Select events to trigger webhooks",
+                    "Test webhook functionality",
+                    "View webhook delivery logs",
+                    "Retry failed deliveries"
+                ],
+                "storyPoints": 8,
+                "priority": "high",
+                "order": 1
+            }
+        ]
+    }
+]

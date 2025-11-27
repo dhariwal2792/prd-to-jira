@@ -8,11 +8,10 @@ interface BottomBarProps {
   epics: Epic[];
   onAddEpic: () => void;
   onPushToJira: () => void;
-  isJiraConfigured: boolean;
   isPushing?: boolean;
 }
 
-export function BottomBar({ epics, onAddEpic, onPushToJira, isJiraConfigured, isPushing = false }: BottomBarProps) {
+export function BottomBar({ epics, onAddEpic, onPushToJira, isPushing = false }: BottomBarProps) {
   const totalStories = epics.reduce((sum, epic) => sum + epic.stories.length, 0);
 
   return (
@@ -34,7 +33,7 @@ export function BottomBar({ epics, onAddEpic, onPushToJira, isJiraConfigured, is
           {/* Right: Push to Jira */}
           <Button
             onClick={onPushToJira}
-            disabled={!isJiraConfigured || isPushing}
+            disabled={isPushing}
             className="gap-2 w-full sm:w-auto"
           >
             {isPushing ? (

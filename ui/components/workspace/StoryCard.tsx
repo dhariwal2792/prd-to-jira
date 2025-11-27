@@ -255,7 +255,7 @@ export function StoryCard({ story, epicIndex, storyIndex, onUpdate, onDelete }: 
                               }
                             }}
                             onBlur={handleDescriptionSave}
-                            className="w-full min-h-[100px] bg-transparent border border-border rounded p-2 outline-none focus:ring-2 focus:ring-ring transition-all duration-150 resize-none text-sm"
+                            className="w-full min-h-[100px] bg-transparent border border-border rounded p-2 outline-none focus:border-ring focus:ring-1  focus:ring-ring transition-all duration-150 resize-none text-sm"
                             placeholder="Add story description..."
                           />
                         ) : (
@@ -324,7 +324,7 @@ export function StoryCard({ story, epicIndex, storyIndex, onUpdate, onDelete }: 
                                     }
                                   }}
                                   onBlur={handleSaveCriteria}
-                                  className="flex-1 bg-transparent border border-border rounded px-2 py-1 outline-none focus:ring-2 focus:ring-ring transition-all duration-150 text-sm"
+                                  className="flex-1 bg-transparent border border-border rounded px-2 py-1 outline-none focus:border-ring focus:ring-1  focus:ring-ring transition-all duration-150 text-sm"
                                 />
                               ) : (
                                 <>

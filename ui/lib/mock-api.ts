@@ -143,13 +143,35 @@ export async function generateEpicsFromPRD(file: File): Promise<GenerateResponse
   };
 }
 
-export async function createInJira(epics: Epic[], settings: JiraSettings): Promise<CreateJiraResponse> {
-  await new Promise(resolve => setTimeout(resolve, 3000));
+export async function createInJira(epics: Epic[]): Promise<CreateJiraResponse> {
+  try {
+    const response = await fetch('/api/jira/create', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ epics: epics }),
+    });
 
-  if (!settings.baseUrl || !settings.projectKey || !settings.apiToken) {
-    return { success: false, createdEpics: 0, createdStories: 0, error: 'Invalid settings' };
+    const data: CreateJiraResponse = await response.json();
+
+    if (!response.ok) {
+      return {
+        success: false,
+        createdEpics: data.createdEpics || 0,
+        createdStories: data.createdStories || 0,
+        error: data.error || `HTTP ${response.status}: ${response.statusText}`,
+      };
+    }
+
+    return data;
+  } catch (error) {
+    console.error('Error calling Jira API:', error);
+    return {
+      success: false,
+      createdEpics: 0,
+      createdStories: 0,
+      error: error instanceof Error ? error.message : 'Network error occurred',
+    };
   }
-
-  const totalStories = epics.reduce((sum, epic) => sum + epic.stories.length, 0);
-  return { success: true, createdEpics: epics.length, createdStories: totalStories };
 }

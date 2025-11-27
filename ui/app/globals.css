@@ -23,7 +23,7 @@
     --destructive-foreground: 0 0% 100%;
     --border: 240 6% 90%;
     --input: 240 6% 90%;
-    --ring: 240 100% 60%;
+    --ring: 240 60% 65%;
     --radius: 8px;
   }
 
@@ -47,7 +47,7 @@
     --destructive-foreground: 240 5% 96%;
     --border: 240 5% 16%;
     --input: 240 5% 16%;
-    --ring: 240 100% 70%;
+    --ring: 240 50% 60%;
   }
 }
 

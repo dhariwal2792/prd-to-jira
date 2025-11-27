@@ -152,19 +152,9 @@ export default function WorkspacePage() {
   }
 
   const handlePushToJira = async () => {
-    if (!isConfigured) {
-      toast({
-        title: "Jira not configured",
-        description: "Please configure Jira settings first",
-        variant: "destructive",
-      })
-      setSettingsOpen(true)
-      return
-    }
-
     setIsPushing(true)
     try {
-      const response = await createInJira(epics, settings)
+      const response = await createInJira(epics)
       if (response.success) {
         toast({
           title: "Success",
@@ -275,7 +265,6 @@ export default function WorkspacePage() {
           epics={epics}
           onAddEpic={() => setAddEpicModalOpen(true)}
           onPushToJira={handlePushToJira}
-          isJiraConfigured={isConfigured}
           isPushing={isPushing}
         />
       )}

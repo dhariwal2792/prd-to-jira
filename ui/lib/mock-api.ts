@@ -150,7 +150,7 @@ export async function createInJira(epics: Epic[]): Promise<CreateJiraResponse> {
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ epics }),
+      body: JSON.stringify({ epics: epics }),
     });
 
     const data: CreateJiraResponse = await response.json();

@@ -60,12 +60,12 @@ export function EditableLabels({ value: labels, onChange }: EditableLabelsProps)
         <Badge
           key={index}
           variant="secondary"
-          className="group flex items-center gap-1 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors duration-150"
+          className="group flex items-center gap-1 hover:bg-accent transition-colors duration-150"
         >
           <span>{label}</span>
           <button
             onClick={() => handleRemoveLabel(index)}
-            className="opacity-0 group-hover:opacity-100 transition-opacity duration-150 hover:text-red-600"
+            className="opacity-0 group-hover:opacity-100 transition-opacity duration-150 hover:text-destructive"
             aria-label="Remove label"
           >
             <X className="w-3 h-3" />
@@ -81,16 +81,16 @@ export function EditableLabels({ value: labels, onChange }: EditableLabelsProps)
           onChange={(e) => setNewLabel(e.target.value)}
           onKeyDown={handleKeyDown}
           onBlur={handleBlur}
-          className="h-6 px-2 text-sm border border-zinc-300 dark:border-zinc-700 rounded outline-none focus:ring-2 focus:ring-blue-600 transition-all duration-150 min-w-[100px]"
+          className="h-6 px-2 text-sm border border-border rounded outline-none focus:border-ring focus:ring-1 focus:ring-ring transition-all duration-150 min-w-[100px]"
           placeholder="New label..."
         />
       ) : (
         <button
           onClick={() => setIsAdding(true)}
           className={cn(
-            'flex items-center justify-center w-6 h-6 rounded border border-dashed border-zinc-300 dark:border-zinc-700',
-            'hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600',
-            'transition-colors duration-150 text-zinc-500 dark:text-zinc-400'
+            'flex items-center justify-center w-6 h-6 rounded border border-dashed border-border',
+            'hover:bg-accent hover:border-muted-foreground',
+            'transition-colors duration-150 text-muted-foreground'
           )}
           aria-label="Add label"
         >

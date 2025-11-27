@@ -107,7 +107,7 @@ export function EditableCriteria({
       <ul className="space-y-2">
         {criteria.map((criterion, index) => (
           <li key={index} className="flex items-start gap-2 group">
-            <span className="text-zinc-400 mt-1">•</span>
+            <span className="text-muted-foreground mt-1">•</span>
             {editingIndex === index ? (
               <input
                 ref={inputRef}
@@ -116,19 +116,19 @@ export function EditableCriteria({
                 onChange={(e) => setEditValue(e.target.value)}
                 onKeyDown={(e) => handleKeyDown(e)}
                 onBlur={() => handleBlur()}
-                className="flex-1 bg-transparent border border-zinc-300 dark:border-zinc-700 rounded px-2 py-1 outline-none focus:ring-2 focus:ring-blue-600 transition-all duration-150 text-sm"
+                className="flex-1 bg-transparent border border-border rounded px-2 py-1 outline-none focus:border-ring focus:ring-1 focus:ring-ring transition-all duration-150 text-sm"
               />
             ) : (
               <>
                 <span
                   onClick={() => handleStartEdit(index, criterion)}
-                  className="flex-1 cursor-text rounded px-2 py-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors duration-150 text-sm"
+                  className="flex-1 cursor-text rounded px-2 py-1 hover:bg-accent transition-colors duration-150 text-sm"
                 >
                   {criterion}
                 </span>
                 <button
                   onClick={() => handleRemove(index)}
-                  className="opacity-0 group-hover:opacity-100 transition-opacity duration-150 text-zinc-400 hover:text-red-600 mt-1"
+                  className="opacity-0 group-hover:opacity-100 transition-opacity duration-150 text-muted-foreground hover:text-destructive mt-1"
                   aria-label="Remove criterion"
                 >
                   <X className="w-4 h-4" />
@@ -139,7 +139,7 @@ export function EditableCriteria({
         ))}
         {isAddingNew && (
           <li className="flex items-start gap-2">
-            <span className="text-zinc-400 mt-1">•</span>
+            <span className="text-muted-foreground mt-1">•</span>
             <input
               ref={inputRef}
               type="text"
@@ -147,7 +147,7 @@ export function EditableCriteria({
               onChange={(e) => setNewCriterion(e.target.value)}
               onKeyDown={(e) => handleKeyDown(e, true)}
               onBlur={() => handleBlur(true)}
-              className="flex-1 bg-transparent border border-zinc-300 dark:border-zinc-700 rounded px-2 py-1 outline-none focus:ring-2 focus:ring-blue-600 transition-all duration-150 text-sm"
+              className="flex-1 bg-transparent border border-border rounded px-2 py-1 outline-none focus:border-ring focus:ring-1 focus:ring-ring transition-all duration-150 text-sm"
               placeholder="New criterion..."
             />
           </li>
@@ -157,8 +157,8 @@ export function EditableCriteria({
         <button
           onClick={() => setIsAddingNew(true)}
           className={cn(
-            'flex items-center gap-2 mt-3 px-2 py-1 rounded text-sm text-zinc-600 dark:text-zinc-400',
-            'hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-100',
+            'flex items-center gap-2 mt-3 px-2 py-1 rounded text-sm text-muted-foreground',
+            'hover:bg-accent hover:text-foreground',
             'transition-colors duration-150'
           )}
         >

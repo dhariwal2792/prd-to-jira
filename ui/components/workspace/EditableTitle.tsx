@@ -79,7 +79,7 @@ export function EditableTitle({
         onKeyDown={handleKeyDown}
         onBlur={handleBlur}
         className={cn(
-          'w-full bg-transparent border-none outline-none focus:ring-2 focus:ring-blue-600 rounded px-1 -ml-1 transition-all duration-150',
+          'w-full bg-transparent border-none outline-none focus:ring-2 focus:ring-ring rounded px-1 -ml-1 transition-all duration-150',
           Component === 'h2' && 'text-2xl font-semibold',
           Component === 'h3' && 'text-xl font-semibold',
           Component === 'span' && 'text-base',

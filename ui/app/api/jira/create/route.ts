@@ -195,7 +195,7 @@ async function createStory(
     // Note: Story points field ID varies by Jira instance
     // Users may need to customize this
     if (story.storyPoints) {
-        (payload.fields as any).customfield_10016 = story.storyPoints;
+        (payload.fields as any).customfield_10395 = story.storyPoints;
     }
 
     const response = await fetch(url, {

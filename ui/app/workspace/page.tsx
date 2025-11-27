@@ -55,12 +55,13 @@ export default function WorkspacePage() {
         toast({
           title: "Success",
           description: "Epics generated successfully",
+          variant: "success",
         })
       } else {
         toast({
           title: "Error",
           description: response.error || "Failed to generate epics",
-          variant: "destructive",
+          variant: "error",
         })
       }
     } catch (error) {
@@ -68,7 +69,7 @@ export default function WorkspacePage() {
       toast({
         title: "Error",
         description: "An unexpected error occurred",
-        variant: "destructive",
+        variant: "error",
       })
     } finally {
       setIsLoading(false)
@@ -107,6 +108,7 @@ export default function WorkspacePage() {
     toast({
       title: "Story added",
       description: `Added "${newStory.title}" to epic`,
+      variant: "success",
     })
   }
 
@@ -140,6 +142,7 @@ export default function WorkspacePage() {
     toast({
       title: "Epic added",
       description: `Added "${newEpic.title}"`,
+      variant: "success",
     })
   }
 
@@ -173,7 +176,7 @@ export default function WorkspacePage() {
         toast({
           title: "Error",
           description: response.error || "Failed to push to Jira",
-          variant: "destructive",
+          variant: "error",
         })
         setIsPushing(false)
       }
@@ -182,7 +185,7 @@ export default function WorkspacePage() {
       toast({
         title: "Error",
         description: "An unexpected error occurred",
-        variant: "destructive",
+        variant: "error",
       })
       setIsPushing(false)
     }
@@ -193,6 +196,7 @@ export default function WorkspacePage() {
     toast({
       title: "Settings saved",
       description: "Your Jira settings have been saved",
+      variant: "success",
     })
   }
 

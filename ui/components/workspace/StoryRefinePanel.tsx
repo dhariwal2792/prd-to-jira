@@ -43,7 +43,7 @@ export function StoryRefinePanel({ story, epicIndex, storyIndex, open, onOpenCha
       toast({
         title: 'Error',
         description: 'No session ID found. Please generate epics first.',
-        variant: 'destructive',
+        variant: 'error',
       });
       return;
     }
@@ -110,7 +110,7 @@ export function StoryRefinePanel({ story, epicIndex, storyIndex, open, onOpenCha
       toast({
         title: 'Error',
         description: error instanceof Error ? error.message : 'Failed to refine story',
-        variant: 'destructive',
+        variant: 'error',
       });
       setMessages((prev) => [
         ...prev,
@@ -136,7 +136,7 @@ export function StoryRefinePanel({ story, epicIndex, storyIndex, open, onOpenCha
       toast({
         title: 'Error',
         description: 'No session ID found.',
-        variant: 'destructive',
+        variant: 'error',
       });
       return;
     }
@@ -173,6 +173,7 @@ export function StoryRefinePanel({ story, epicIndex, storyIndex, open, onOpenCha
         toast({
           title: 'Success',
           description: 'Story has been updated with AI refinements.',
+          variant: 'success',
         });
         handleClose();
       } else {
@@ -183,7 +184,7 @@ export function StoryRefinePanel({ story, epicIndex, storyIndex, open, onOpenCha
       toast({
         title: 'Error',
         description: error instanceof Error ? error.message : 'Failed to save story changes',
-        variant: 'destructive',
+        variant: 'error',
       });
     } finally {
       setIsSaving(false);

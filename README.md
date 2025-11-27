@@ -4,14 +4,12 @@ An AI-powered application that converts Product Requirements Documents (PRDs) in
 
 ## 🎥 Demo
 
-https://github.com/user-attachments/assets/demo-video.mov
-
 <video width="100%" controls>
-  <source src="Demo.mov" type="video/mp4">
+  <source src="Demo.mp4" type="video/mp4">
   Your browser does not support the video tag.
 </video>
 
-> **Note**: If the video doesn't play above, you can [download the demo video](Demo.mov) or view it directly in the repository.
+> **Note**: If the video doesn't play above, you can [download the demo video](Demo.mp4) or view it directly in the repository.
 
 ---
 

@@ -75,10 +75,11 @@ export function EpicList({
         strategy={verticalListSortingStrategy}
       >
         <div className="space-y-4">
-          {epics.map((epic) => (
+          {epics.map((epic, epicIndex) => (
             <EpicCard
               key={epic.id}
               epic={epic}
+              epicIndex={epicIndex}
               onUpdate={onUpdateEpic}
               onDelete={onDeleteEpic}
               onAddStory={onAddStory}

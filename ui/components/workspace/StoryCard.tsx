@@ -2,19 +2,22 @@
 
 import { Story, StoryPoints } from '@/lib/types';
 import { Card } from '@/components/ui/card';
-import { GripVertical, Trash2, ChevronRight } from 'lucide-react';
+import { GripVertical, Trash2, ChevronRight, Sparkles, X, Plus } from 'lucide-react';
 import { EditableTitle } from './EditableTitle';
 import { EditableSelect } from './EditableSelect';
-import { EditableTextarea } from './EditableTextarea';
-import { EditableCriteria } from './EditableCriteria';
 import { ConfirmDialog } from '@/components/shared/ConfirmDialog';
-import { useState } from 'react';
+import { StoryRefinePanel } from './StoryRefinePanel';
+import { useState, useRef, useEffect } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 interface StoryCardProps {
   story: Story;
+  epicIndex: number;
+  storyIndex: number;
   onUpdate: (story: Story) => void;
   onDelete: (storyId: string) => void;
 }
@@ -35,11 +38,20 @@ const PRIORITY_OPTIONS = [
   { value: 'low', label: 'Low' },
 ];
 
-export function StoryCard({ story, onUpdate, onDelete }: StoryCardProps) {
+export function StoryCard({ story, epicIndex, storyIndex, onUpdate, onDelete }: StoryCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [showDescription, setShowDescription] = useState(false);
   const [showCriteria, setShowCriteria] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [showRefinePanel, setShowRefinePanel] = useState(false);
+  const [isEditingDescription, setIsEditingDescription] = useState(false);
+  const [descriptionValue, setDescriptionValue] = useState(story.description);
+  const descriptionRef = useRef<HTMLTextAreaElement>(null);
+  const [editingCriteriaIndex, setEditingCriteriaIndex] = useState<number | null>(null);
+  const [editCriteriaValue, setEditCriteriaValue] = useState('');
+  const [isAddingCriteria, setIsAddingCriteria] = useState(false);
+  const [newCriteriaValue, setNewCriteriaValue] = useState('');
+  const criteriaInputRef = useRef<HTMLInputElement>(null);
 
   const {
     attributes,
@@ -59,6 +71,73 @@ export function StoryCard({ story, onUpdate, onDelete }: StoryCardProps) {
   const handleDelete = () => {
     onDelete(story.id);
     setShowDeleteConfirm(false);
+  };
+
+  const handleDescriptionSave = () => {
+    onUpdate({ ...story, description: descriptionValue.trim() });
+    setIsEditingDescription(false);
+  };
+
+  const handleDescriptionCancel = () => {
+    setDescriptionValue(story.description);
+    setIsEditingDescription(false);
+  };
+
+  useEffect(() => {
+    if (isEditingDescription && descriptionRef.current) {
+      descriptionRef.current.focus();
+      descriptionRef.current.style.height = 'auto';
+      descriptionRef.current.style.height = `${descriptionRef.current.scrollHeight}px`;
+    }
+  }, [isEditingDescription]);
+
+  useEffect(() => {
+    if (isEditingDescription && descriptionRef.current) {
+      descriptionRef.current.style.height = 'auto';
+      descriptionRef.current.style.height = `${descriptionRef.current.scrollHeight}px`;
+    }
+  }, [descriptionValue, isEditingDescription]);
+
+  useEffect(() => {
+    if ((editingCriteriaIndex !== null || isAddingCriteria) && criteriaInputRef.current) {
+      criteriaInputRef.current.focus();
+    }
+  }, [editingCriteriaIndex, isAddingCriteria]);
+
+  const handleStartEditCriteria = (index: number, value: string) => {
+    setEditingCriteriaIndex(index);
+    setEditCriteriaValue(value);
+  };
+
+  const handleSaveCriteria = () => {
+    if (editingCriteriaIndex !== null) {
+      const trimmedValue = editCriteriaValue.trim();
+      if (trimmedValue) {
+        const newCriteria = [...story.acceptanceCriteria];
+        newCriteria[editingCriteriaIndex] = trimmedValue;
+        onUpdate({ ...story, acceptanceCriteria: newCriteria });
+      }
+      setEditingCriteriaIndex(null);
+      setEditCriteriaValue('');
+    }
+  };
+
+  const handleCancelEditCriteria = () => {
+    setEditingCriteriaIndex(null);
+    setEditCriteriaValue('');
+  };
+
+  const handleRemoveCriteria = (index: number) => {
+    const newCriteria = story.acceptanceCriteria.filter((_, i) => i !== index);
+    onUpdate({ ...story, acceptanceCriteria: newCriteria });
+  };
+
+  const handleAddCriteria = () => {
+    const trimmedValue = newCriteriaValue.trim();
+    if (trimmedValue) {
+      onUpdate({ ...story, acceptanceCriteria: [...story.acceptanceCriteria, trimmedValue] });
+      setNewCriteriaValue('');
+    }
   };
 
   return (
@@ -124,6 +203,15 @@ export function StoryCard({ story, onUpdate, onDelete }: StoryCardProps) {
                     options={PRIORITY_OPTIONS}
                   />
                 </div>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setShowRefinePanel(true)}
+                  className="gap-1.5 h-7 px-2 text-xs"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  Refine with AI
+                </Button>
               </div>
 
               {/* Description */}
@@ -152,11 +240,35 @@ export function StoryCard({ story, onUpdate, onDelete }: StoryCardProps) {
                       className="overflow-hidden"
                     >
                       <div className="mt-2">
-                        <EditableTextarea
-                          value={story.description}
-                          onChange={(description) => onUpdate({ ...story, description })}
-                          placeholder="Add story description..."
-                        />
+                        {isEditingDescription ? (
+                          <textarea
+                            ref={descriptionRef}
+                            value={descriptionValue}
+                            onChange={(e) => setDescriptionValue(e.target.value)}
+                            onKeyDown={(e) => {
+                              if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+                                e.preventDefault();
+                                handleDescriptionSave();
+                              } else if (e.key === 'Escape') {
+                                e.preventDefault();
+                                handleDescriptionCancel();
+                              }
+                            }}
+                            onBlur={handleDescriptionSave}
+                            className="w-full min-h-[100px] bg-transparent border border-border rounded p-2 outline-none focus:ring-2 focus:ring-ring transition-all duration-150 resize-none text-sm"
+                            placeholder="Add story description..."
+                          />
+                        ) : (
+                          <div
+                            onClick={() => setIsEditingDescription(true)}
+                            className={cn(
+                              'cursor-text rounded p-2 transition-colors duration-150 hover:bg-accent text-sm whitespace-pre-wrap',
+                              !story.description && 'italic text-muted-foreground'
+                            )}
+                          >
+                            {story.description || 'Add story description...'}
+                          </div>
+                        )}
                       </div>
                     </motion.div>
                   )}
@@ -178,6 +290,9 @@ export function StoryCard({ story, onUpdate, onDelete }: StoryCardProps) {
                     <ChevronRight className="h-3.5 w-3.5" />
                   </motion.div>
                   Acceptance Criteria
+                  {story.acceptanceCriteria.length > 0 && (
+                    <span className="ml-1 text-xs text-muted-foreground">({story.acceptanceCriteria.length})</span>
+                  )}
                 </motion.button>
                 <AnimatePresence>
                   {showCriteria && (
@@ -189,10 +304,93 @@ export function StoryCard({ story, onUpdate, onDelete }: StoryCardProps) {
                       className="overflow-hidden"
                     >
                       <div className="mt-2">
-                        <EditableCriteria
-                          value={story.acceptanceCriteria}
-                          onChange={(acceptanceCriteria) => onUpdate({ ...story, acceptanceCriteria })}
-                        />
+                        <ul className="space-y-2">
+                          {story.acceptanceCriteria.map((criterion, index) => (
+                            <li key={index} className="flex items-start gap-2 group">
+                              <span className="text-muted-foreground mt-1">•</span>
+                              {editingCriteriaIndex === index ? (
+                                <input
+                                  ref={criteriaInputRef}
+                                  type="text"
+                                  value={editCriteriaValue}
+                                  onChange={(e) => setEditCriteriaValue(e.target.value)}
+                                  onKeyDown={(e) => {
+                                    if (e.key === 'Enter') {
+                                      e.preventDefault();
+                                      handleSaveCriteria();
+                                    } else if (e.key === 'Escape') {
+                                      e.preventDefault();
+                                      handleCancelEditCriteria();
+                                    }
+                                  }}
+                                  onBlur={handleSaveCriteria}
+                                  className="flex-1 bg-transparent border border-border rounded px-2 py-1 outline-none focus:ring-2 focus:ring-ring transition-all duration-150 text-sm"
+                                />
+                              ) : (
+                                <>
+                                  <span
+                                    onClick={() => handleStartEditCriteria(index, criterion)}
+                                    className="flex-1 cursor-text rounded px-2 py-1 hover:bg-accent transition-colors duration-150 text-sm"
+                                  >
+                                    {criterion}
+                                  </span>
+                                  <button
+                                    onClick={() => handleRemoveCriteria(index)}
+                                    className="opacity-0 group-hover:opacity-100 transition-opacity duration-150 text-muted-foreground hover:text-destructive mt-1"
+                                    aria-label="Remove criterion"
+                                  >
+                                    <X className="w-4 h-4" />
+                                  </button>
+                                </>
+                              )}
+                            </li>
+                          ))}
+                          {isAddingCriteria && (
+                            <li className="flex items-start gap-2">
+                              <span className="text-muted-foreground mt-1">•</span>
+                              <input
+                                ref={criteriaInputRef}
+                                type="text"
+                                value={newCriteriaValue}
+                                onChange={(e) => setNewCriteriaValue(e.target.value)}
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Enter') {
+                                    e.preventDefault();
+                                    handleAddCriteria();
+                                  } else if (e.key === 'Escape') {
+                                    e.preventDefault();
+                                    setNewCriteriaValue('');
+                                    if (!newCriteriaValue.trim()) {
+                                      setIsAddingCriteria(false);
+                                    }
+                                  }
+                                }}
+                                onBlur={() => {
+                                  if (newCriteriaValue.trim()) {
+                                    handleAddCriteria();
+                                  } else {
+                                    setIsAddingCriteria(false);
+                                  }
+                                }}
+                                className="flex-1 bg-transparent border border-border rounded px-2 py-1 outline-none focus:ring-2 focus:ring-ring transition-all duration-150 text-sm"
+                                placeholder="New criterion..."
+                              />
+                            </li>
+                          )}
+                        </ul>
+                        {!isAddingCriteria && (
+                          <button
+                            onClick={() => setIsAddingCriteria(true)}
+                            className={cn(
+                              'flex items-center gap-2 mt-3 px-2 py-1 rounded text-sm text-muted-foreground',
+                              'hover:bg-accent hover:text-foreground',
+                              'transition-colors duration-150'
+                            )}
+                          >
+                            <Plus className="w-4 h-4" />
+                            Add criterion
+                          </button>
+                        )}
                       </div>
                     </motion.div>
                   )}
@@ -225,6 +423,15 @@ export function StoryCard({ story, onUpdate, onDelete }: StoryCardProps) {
       confirmLabel="Delete"
       onConfirm={handleDelete}
       variant="danger"
+    />
+
+    <StoryRefinePanel
+      story={story}
+      epicIndex={epicIndex}
+      storyIndex={storyIndex}
+      open={showRefinePanel}
+      onOpenChange={setShowRefinePanel}
+      onSave={onUpdate}
     />
     </>
   );

@@ -22,7 +22,7 @@ export function LoadingState() {
       y: 0,
       transition: {
         duration: 0.4,
-        ease: [0.21, 0.47, 0.32, 0.98],
+        ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number],
       },
     },
   };
@@ -35,7 +35,7 @@ export function LoadingState() {
         animate={{ opacity: 1, y: 0 }}
         transition={{
           duration: 0.5,
-          ease: [0.21, 0.47, 0.32, 0.98],
+          ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number],
         }}
       >
         <h2 className="text-2xl font-semibold">Analyzing your document...</h2>

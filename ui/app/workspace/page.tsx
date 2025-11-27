@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { useRouter } from "next/navigation"
 import { WorkspaceHeader } from "@/components/workspace/WorkspaceHeader"
 import { FileUpload } from "@/components/workspace/FileUpload"
 import { LoadingState } from "@/components/workspace/LoadingState"
@@ -29,6 +30,7 @@ export default function WorkspacePage() {
 
   const { settings, saveSettings, clearSettings, isConfigured } = useSettings()
   const { toast } = useToast()
+  const router = useRouter()
 
   const handleFileSelect = (file: File) => {
     setSelectedFile(file)
@@ -156,16 +158,24 @@ export default function WorkspacePage() {
     try {
       const response = await createInJira(epics)
       if (response.success) {
-        toast({
-          title: "Success",
-          description: `Successfully created ${response.createdEpics} epics and ${response.createdStories} stories in Jira`,
-        })
+        // Navigate to success page with stats
+        router.push(`/success?epics=${response.createdEpics}&stories=${response.createdStories}`)
+
+        // Clear workspace state after navigation (to prevent flash of upload UI)
+        // This ensures if user navigates back, they see a clean workspace
+        setTimeout(() => {
+          setEpics([])
+          setSelectedFile(null)
+          setUploadedFileName("")
+          setIsPushing(false)
+        }, 100)
       } else {
         toast({
           title: "Error",
           description: response.error || "Failed to push to Jira",
           variant: "destructive",
         })
+        setIsPushing(false)
       }
     } catch (error) {
       console.error('Error pushing to Jira:', error)
@@ -174,7 +184,6 @@ export default function WorkspacePage() {
         description: "An unexpected error occurred",
         variant: "destructive",
       })
-    } finally {
       setIsPushing(false)
     }
   }

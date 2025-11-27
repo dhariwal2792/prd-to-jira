@@ -208,8 +208,8 @@ export function StoryRefinePanel({ story, epicIndex, storyIndex, open, onOpenCha
 
   return (
     <Sheet open={open} onOpenChange={handleClose}>
-      <SheetContent className="w-full sm:max-w-2xl flex flex-col">
-        <SheetHeader>
+      <SheetContent className="w-full sm:max-w-2xl flex flex-col h-full">
+        <SheetHeader className="flex-shrink-0">
           <div className="flex items-center gap-2">
             <Sparkles className="h-5 w-5 text-primary" />
             <SheetTitle>Refine with AI</SheetTitle>
@@ -219,7 +219,8 @@ export function StoryRefinePanel({ story, epicIndex, storyIndex, open, onOpenCha
           </SheetDescription>
         </SheetHeader>
 
-        <div className="flex-1 overflow-y-auto mt-6 space-y-6">
+        {/* Scrollable Content Area */}
+        <div className="flex-1 overflow-y-auto mt-6 space-y-6 min-h-0">
           {/* Story Details */}
           <div className="space-y-4">
             {refinedStory && (
@@ -306,7 +307,7 @@ export function StoryRefinePanel({ story, epicIndex, storyIndex, open, onOpenCha
             <h3 className="text-sm font-medium mb-3">AI Conversation</h3>
 
             {/* Messages */}
-            <div className="space-y-3 mb-4 min-h-[200px] max-h-[300px] overflow-y-auto">
+            <div className="space-y-3 mb-4 min-h-[200px]">
               {messages.length === 0 ? (
                 <div className="text-center text-sm text-muted-foreground py-8">
                   <Sparkles className="h-8 w-8 mx-auto mb-2 opacity-50" />
@@ -334,30 +335,32 @@ export function StoryRefinePanel({ story, epicIndex, storyIndex, open, onOpenCha
                 </div>
               )}
             </div>
-
-            {/* Input Box */}
-            <div className="flex gap-2">
-              <Input
-                placeholder="Ask AI to refine this story..."
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                onKeyPress={handleKeyPress}
-                disabled={isLoading}
-                className="flex-1"
-              />
-              <Button onClick={handleSendMessage} size="icon" disabled={isLoading || !message.trim()}>
-                {isLoading ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                ) : (
-                  <Send className="h-4 w-4" />
-                )}
-              </Button>
-            </div>
           </div>
         </div>
 
-        {/* Footer with Save/Cancel buttons */}
-        <SheetFooter className="border-t pt-4 mt-4">
+        {/* Sticky Input Box */}
+        <div className="flex-shrink-0 border-t bg-background pt-4 pb-2">
+          <div className="flex gap-2">
+            <Input
+              placeholder="Ask AI to refine this story..."
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              onKeyPress={handleKeyPress}
+              disabled={isLoading}
+              className="flex-1"
+            />
+            <Button onClick={handleSendMessage} size="icon" disabled={isLoading || !message.trim()}>
+              {isLoading ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Send className="h-4 w-4" />
+              )}
+            </Button>
+          </div>
+        </div>
+
+        {/* Sticky Footer with Save/Cancel buttons */}
+        <SheetFooter className="flex-shrink-0 border-t bg-background pt-4 pb-2">
           <Button variant="outline" onClick={handleCancel} disabled={isSaving}>
             Cancel
           </Button>

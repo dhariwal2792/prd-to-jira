@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { Settings } from "lucide-react"
+import { Settings, FileText } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/shared/ThemeToggle"
 
@@ -17,7 +17,8 @@ export function WorkspaceHeader({ onSettingsClick }: WorkspaceHeaderProps) {
           href="/"
           className="flex items-center space-x-2 font-semibold text-lg hover:opacity-80 transition-opacity"
         >
-          PRD to Jira
+          <FileText className="h-5 w-5" />
+          <span>PRD to Jira</span>
         </Link>
 
         <div className="flex items-center gap-2">

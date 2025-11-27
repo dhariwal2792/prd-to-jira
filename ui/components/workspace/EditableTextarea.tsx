@@ -2,7 +2,6 @@
 
 import React, { useState, useRef, useEffect, KeyboardEvent } from 'react';
 import { cn } from '@/lib/utils';
-import { CollapsibleSection } from '../editable/CollapsibleSection';
 
 interface EditableTextareaProps {
   value: string;
@@ -20,9 +19,12 @@ export function EditableTextarea({
   defaultExpanded = false,
 }: EditableTextareaProps) {
   const [isEditing, setIsEditing] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
   const [editValue, setEditValue] = useState(value);
   const [originalValue, setOriginalValue] = useState(value);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  const TRUNCATE_LENGTH = 200; // ~2-3 lines
 
   useEffect(() => {
     if (isEditing && textareaRef.current) {
@@ -79,12 +81,19 @@ export function EditableTextarea({
 
   const displayValue = value || placeholder;
   const isPlaceholder = !value;
-  const truncatedValue = displayValue.length > 100
-    ? displayValue.slice(0, 100) + '...'
-    : displayValue;
+  const needsTruncation = value.length > TRUNCATE_LENGTH;
+  const truncatedValue = needsTruncation && !isExpanded
+    ? value.slice(0, TRUNCATE_LENGTH) + '...'
+    : value;
 
   return (
-    <CollapsibleSection title={label} defaultOpen={defaultExpanded}>
+    <div className="w-full">
+      {/* Label */}
+      <div className="mb-2">
+        <span className="text-sm font-medium text-muted-foreground">{label}</span>
+      </div>
+
+      {/* Content */}
       {isEditing ? (
         <textarea
           ref={textareaRef}
@@ -96,16 +105,31 @@ export function EditableTextarea({
           placeholder={placeholder}
         />
       ) : (
-        <div
-          onClick={handleClick}
-          className={cn(
-            'cursor-text rounded p-2 transition-colors duration-150 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-sm whitespace-pre-wrap',
-            isPlaceholder && 'italic text-zinc-400'
+        <div>
+          <div
+            onClick={handleClick}
+            className={cn(
+              'cursor-text rounded p-2 transition-colors duration-150 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-sm whitespace-pre-wrap',
+              isPlaceholder && 'italic text-zinc-400'
+            )}
+          >
+            {isPlaceholder ? placeholder : truncatedValue}
+          </div>
+
+          {/* Read more / Show less link */}
+          {needsTruncation && !isPlaceholder && (
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setIsExpanded(!isExpanded);
+              }}
+              className="ml-2 mt-1 text-xs text-blue-600 dark:text-blue-400 hover:underline focus:outline-none"
+            >
+              {isExpanded ? 'Show less' : 'Read more'}
+            </button>
           )}
-        >
-          {truncatedValue}
         </div>
       )}
-    </CollapsibleSection>
+    </div>
   );
 }

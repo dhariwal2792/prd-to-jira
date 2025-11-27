@@ -137,6 +137,7 @@ Return ONLY a valid JSON object with this exact structure. Do not include markdo
     {{
       "title": "Epic Title",
       "description": "Epic description",
+      "labels": ["label1", "label2"],
       "stories": [
         {{
           "title": "As a user, I want to...",

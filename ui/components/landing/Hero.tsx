@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 
 export function Hero() {
-  const text = "Transform PRDs into Jira tickets in seconds";
+  const text = "Transform PRDs into Jira tickets in minutes";
 
   const container = {
     hidden: { opacity: 0 },
